@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "bundle": "esbuild app/web/app.js --bundle --minify --format=esm --target=edge120 --outfile=bin/assets/app.js --legal-comments=linked"
+    "bundle": "node app/web/bundle.mjs"
   },
   "dependencies": {
     "xlsx-vanilla-viewer": "2.0.0"
