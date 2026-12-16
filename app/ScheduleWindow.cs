@@ -61,7 +61,7 @@ namespace ScdDesktop
             state = store.Load();
             sourcePath = Normalize(workbook) ?? Normalize(state.Source);
             Text = "日程表";
-            Icon = SystemIcons.Application;
+            Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             Font = new Font("Microsoft YaHei UI", 9f);
             BackColor = Color.FromArgb(250, 252, 251);
             AutoScaleDimensions = new SizeF(96f, 96f);

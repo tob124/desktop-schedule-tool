@@ -34,6 +34,7 @@ try {
     $sources = Get-ChildItem -LiteralPath 'app' -Filter '*.cs' -File | Sort-Object Name | Select-Object -ExpandProperty FullName
     $arguments = @('/nologo', '/utf8output', '/codepage:65001', '/langversion:5', '/platform:x64', '/target:winexe', '/optimize+')
     $arguments += "/out:$(Join-Path $output 'ScdDesktop.exe')"
+    $arguments += "/win32icon:$(Join-Path $root 'app/schedule.ico')"
     $arguments += "/win32manifest:$(Join-Path $root 'app/ScdDesktop.manifest')"
     $arguments += @('System.Drawing.dll', 'System.Windows.Forms.dll', 'System.Web.Extensions.dll', 'Microsoft.CSharp.dll') |
         ForEach-Object { "/reference:$(Join-Path $framework $_)" }
